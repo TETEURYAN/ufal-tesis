@@ -15,5 +15,5 @@ Responda EXATAMENTE neste formato, sem nenhum texto antes ou depois das tags (se
 </RESPOSTA>
 
 --- PRONTUÁRIO {ID_DO_PRONTUARIO} ---
-{TEXTO DO PRONTUÁRIO ELETRÔNICO DO PACIENTE AQUI — evoluções/anamneses concatenadas, truncado em 8000 caracteres}
+{TEXTO DO PRONTUÁRIO ELETRÔNICO DO PACIENTE AQUI — evoluções/anamneses concatenadas}
 --- FIM DO PRONTUÁRIO {ID_DO_PRONTUARIO} ---

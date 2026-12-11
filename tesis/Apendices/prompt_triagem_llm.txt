@@ -9,5 +9,5 @@ Responda em uma linha por condição, EXATAMENTE neste formato:
 NOME DA CONDIÇÃO: SIM ou NÃO - justificativa em até 15 palavras
 
 --- PRONTUÁRIO {ID_DO_PRONTUARIO} ---
-{TEXTO DO PRONTUÁRIO, truncado em 8000 caracteres}
+{TEXTO DO PRONTUÁRIO}
 --- FIM DO PRONTUÁRIO {ID_DO_PRONTUARIO} ---

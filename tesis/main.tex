@@ -8,7 +8,9 @@
 \usepackage{lipsum}
 \usepackage{hyperref}
 \usepackage{bm}
-\usepackage{natbib}
+\usepackage[style=abnt,backend=biber,natbib=true]{biblatex}
+\addbibresource{Ref/SampleReferences.bib}
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{\step[fieldset=abstract,null]\step[fieldset=file,null]\step[fieldset=keywords,null]\step[fieldset=annote,null]}}}
 \usepackage{pdfpages}
 \usepackage{booktabs}
 \usepackage{indentfirst}
@@ -64,18 +66,32 @@
 
 %% % % % % % %
 \onehalfspacing
-\bibliographystyle{plainnat}        % estilo [Autor et al., Ano]
+% \bibliographystyle{plainnat} (substituído por biblatex-abnt, NBR 6023)        % estilo [Autor et al., Ano]
 % \bibliography{Ref/SampleReferences}     % arquivo .bib
+
+\makeatletter
+% (3) NBR 14724, 5.2.1: títulos sem indicativo numérico centralizados
+\renewcommand{\@makeschapterhead}[1]{\vspace*{50\p@}{\parindent\z@\centering\normalfont\interlinepenalty\@M\Huge\bfseries #1\par\nobreak\vskip 40\p@}}
+% (2) NBR 14724/6027: APÊNDICE A -- Título, centralizado, também no sumário
+\newcommand{\apendicetoc}{\renewcommand{\numberline}[1]{APÊNDICE~##1~--~}}
+\newcommand{\apendicehead}{\renewcommand{\@makechapterhead}[1]{\vspace*{50\p@}{\parindent\z@\centering\normalfont\interlinepenalty\@M\LARGE\bfseries APÊNDICE~\thechapter~--~##1\par\nobreak\vskip 40\p@}}}
+\g@addto@macro\appendix{\apendicehead\addtocontents{toc}{\protect\apendicetoc}}
+% (5) NBR 14724, 5.3: número no canto superior direito, também nas páginas de abertura de capítulo
+\renewcommand{\ps@plain}{\let\@mkboth\@gobbletwo\renewcommand{\@oddhead}{\hfil\thepage}\renewcommand{\@oddfoot}{}\renewcommand{\@evenhead}{\thepage\hfil}\renewcommand{\@evenfoot}{}}
+\let\ps@plainABNT\ps@plain
+\newcommand{\semnumero}{\let\ps@plain\ps@empty\pagestyle{empty}}
+\newcommand{\comnumero}{\let\ps@plain\ps@plainABNT}
+\makeatother
 \begin{document}
 \sloppy
 % % % % % % % % % % % % % % % % % % % % % % % % % % %
 \include{Identificacao}	% % % % % % % % % % % % % % %
 % % % % % % % % % % % % % % % % % % % % % % % % % % %
 \capa
+\pagenumbering{arabic}\semnumero % NBR 14724, 5.3: contagem a partir da folha de rosto
 \folhaDeRosto
 \folhaDeAprovacao
 \dedicatoria
-\epigrafe
 % \includepdf{Cap00/Ficha Catalográfica.pdf}
 % \includepdf{Cap00/TCC_avaliacao_assinado-1.pdf}
 
@@ -83,6 +99,7 @@
 % Opcionais % % % % % % % % % % % % % % % % % % % % %
 % % % % % % % % % % % % % % % % % % % % % % % % % % %
 \agradecimentos %opcional
+\epigrafe % ABNT NBR 14724: dedicatória, agradecimentos, epígrafe
 
 
 
@@ -109,7 +126,7 @@
 \cleardoublepage
 % % % % % % % % % % % % % % % % % % % % % % % % % % %
 % % % % % % % % % % % % % % % % % % % % % % % % % % %
-\pagenumbering{arabic}
+\comnumero % número impresso a partir da Introdução, sem reiniciar a contagem
 
 \pagestyle{myheadings}
 \renewcommand{\chaptermark}[1]{\markboth{#1}{}}

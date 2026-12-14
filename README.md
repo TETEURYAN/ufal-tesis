@@ -15,7 +15,10 @@ multilabel classifier for liver diseases in electronic health records"*
 ```bash
 cd tesis
 pdflatex main.tex
-bibtex main
+biber main
 pdflatex main.tex
 pdflatex main.tex
 ```
+
+As referências usam `biblatex` com o estilo `abnt` (NBR 6023), por isso a
+bibliografia é processada com `biber`, e não com `bibtex`.
